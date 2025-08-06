@@ -7,27 +7,24 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body, html { height: 100%; font-family: 'Segoe UI', sans-serif; }
+
     body {
-    /* background: url('images/image.png'); */
-      /* background: #f4f4f4;
+      background: url('images/rabbit.jpg') no-repeat center center fixed;
+      background-size: cover;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px; */
-       background: url('images/rabbit.jpg') no-repeat center center fixed;
-   background-size: cover;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   padding: 20px;
+      padding: 20px;
     }
-    .title{
+
+    .title {
       font-size: 50px;
       font-weight: bold;
       margin-bottom: 25px;
-      color: rgb(49, 49, 160) ;
+      color: rgb(49, 49, 160);
+      text-align: center;
     }
-  
+
     .container {
       background: white;
       width: 100%; max-width: 500px;
@@ -37,9 +34,11 @@
       margin-top: 80px;
       margin-right: 700px;
     }
+
     .tabs {
       display: flex; margin-bottom: 20px;
     }
+
     .tabs label {
       flex: 1; text-align: center;
       padding: 12px; cursor: pointer;
@@ -48,24 +47,30 @@
       font-weight: 600;
       transition: 0.3s;
     }
+
     input[type="radio"] { display: none; }
+
     #login:checked ~ .tabs label[for="login"],
     #register:checked ~ .tabs label[for="register"] {
       background: rgb(137, 137, 223); color: white;
     }
+
     form {
       display: none;
       animation: fadeIn 0.4s ease-in-out;
     }
+
     #login:checked ~ .form-container .login-form,
     #register:checked ~ .form-container .register-form {
       display: block;
     }
+
     form input {
       width: 100%; padding: 14px; margin: 10px 0;
       border: 1px solid #ccc; border-radius: 6px;
       font-size: 15px;
     }
+
     form button {
       width: 100%; padding: 14px;
       background: linear-gradient(135deg, rgb(137, 137, 223), rgb(137, 137, 223));
@@ -74,23 +79,28 @@
       font-weight: bold; cursor: pointer;
       transition: all 0.4s ease;
     }
+
     form button:hover {
       transform: scale(1.05);
       box-shadow: 0 0 12px rgb(107, 107, 224);
     }
-   
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    @media (max-width: 600px) {
+      .title { font-size: 36px; }
+      .container { margin-right: 0; margin-top: 40px; }
+    }
   </style>
 </head>
 <body>
- 
 
 <div class="container">
   <h1 class="title">DIU RIDESHARING</h1>
+
   <input type="radio" id="login" name="tab" checked />
   <input type="radio" id="register" name="tab" />
 
@@ -121,9 +131,10 @@
 </div>
 
 <script>
-  const API_BASE = "http://localhost:8080/api/auth";
+  // ⛳ Change this to your current NGROK backend link:
+  const API_BASE = "https://062157a9cf35.ngrok-free.app/api/auth";
 
-  // 🔐 Login handler
+  // 🔐 Login
   document.querySelector('.login-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     const email = this.querySelector('input[type="email"]').value;
@@ -140,11 +151,11 @@
       localStorage.setItem('token', data.token);
       alert("Login successful!");
     } else {
-      alert("Login failed. Please check your credentials.");
+      alert("Login failed. Please check credentials.");
     }
   });
 
-  // 📝 Register handler
+  // 📝 Register
   document.querySelector('.register-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     const inputs = this.querySelectorAll('input');
